@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Refresher</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 10px; background: #1a1a1a; color: white; }
+        input { padding: 12px; width: 80%; margin: 5px; border-radius: 8px; border: none; font-size: 16px; }
+        button { padding: 12px 25px; background: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; margin-top: 10px; width: 85%; }
+        iframe { width: 100%; height: 60vh; border: 2px solid #333; margin-top: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Auto Refresher</h2>
+    <input type="text" id="urlInput" placeholder="https://example.com">
+    <input type="number" id="timeInput" placeholder="Seconds (e.g. 5)">
+    <button onclick="startRefresher()">Start Refreshing</button>
+    <div id="container"></div>
+    <script>
+        function startRefresher() {
+            const url = document.getElementById('urlInput').value;
+            const time = document.getElementById('timeInput').value * 1000;
+            const container = document.getElementById('container');
+            if(!url) { alert("URL daalein!"); return; }
+            container.innerHTML = `<iframe src="${url}" id="rf"></iframe>`;
+            setInterval(() => { document.getElementById('rf').src = url; }, time);
+        }
+    </script>
+</body>
+</html>
